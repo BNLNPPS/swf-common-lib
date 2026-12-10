@@ -205,5 +205,8 @@ about 45 s if any step blocks, including the worker-thread join Python performs
 at interpreter exit. Run the agent under a unit with `KillMode=mixed` (a stop
 signals the agent alone; whatever the doers left in the control group is
 killed when the main process exits) and a stop timeout a little above the
-hard-exit limit, so systemd is the last resort and not the first. See
+hard-exit limit, so systemd is the last resort and not the first. Under
+supervisord the same holds for `stopwaitsecs` (swf-testbed's
+`agents.supervisord.conf`, 120 s): a supervisor that kills inside the drain
+leaves the agent's monitor record in its last running state. See
 `swf-epicprod/docs/EPICPROD_OPS.md` for the first consumer.
